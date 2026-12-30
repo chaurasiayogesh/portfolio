@@ -1974,6 +1974,487 @@
             display: none !important;
         }
 
+        /* ================= PHASE 3A: EDITORIAL CASE STUDY SHOWCASE ================= */
+        .cs-editorial-shell {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+        .cs-stage {
+            background: #FFFFFF;
+            border: 1px solid rgba(16, 28, 44, 0.10);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 44px -26px rgba(16, 28, 44, 0.18);
+        }
+        html.dark .cs-stage {
+            background: #16253A;
+            border-color: rgba(247, 245, 240, 0.10);
+            box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Editorial Typographic Cover Panels (Midnight Navy, Warm Bronze, Light Ivory) */
+        .cs-cover {
+            position: relative;
+            aspect-ratio: 16 / 7;
+            min-height: 290px;
+            max-height: 430px;
+            width: 100%;
+            padding: clamp(1.75rem, 4vw, 3.25rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        @media (max-width: 767px) {
+            .cs-cover {
+                aspect-ratio: auto;
+                min-height: 300px;
+                max-height: none;
+                padding: 1.5rem;
+            }
+        }
+        /* Distinct architectural motif per project (pure CSS, zero stock/fake photos) */
+        .cs-cover--navy-corridor {
+            background:
+                linear-gradient(90deg, rgba(181, 138, 80, 0.08) 1px, transparent 1px) 0 0 / 64px 64px,
+                linear-gradient(0deg, rgba(247, 245, 240, 0.05) 1px, transparent 1px) 0 0 / 64px 64px,
+                linear-gradient(135deg, #101C2C 0%, #16263C 62%, #0C1624 100%);
+            color: #F7F5F0;
+        }
+        .cs-cover--navy-corridor::before {
+            content: '';
+            position: absolute;
+            right: -6%;
+            top: 52%;
+            width: 58%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(181, 138, 80, 0.55), transparent);
+            transform: rotate(-14deg);
+            pointer-events: none;
+        }
+        .cs-cover--navy-corridor::after {
+            content: '';
+            position: absolute;
+            right: 12%;
+            top: 43%;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #B58A50;
+            box-shadow: 0 0 0 8px rgba(181, 138, 80, 0.14), 0 0 0 22px rgba(181, 138, 80, 0.06);
+            pointer-events: none;
+        }
+
+        .cs-cover--navy-elevation {
+            background:
+                repeating-linear-gradient(90deg, rgba(181, 138, 80, 0.07) 0 1px, transparent 1px 44px),
+                linear-gradient(155deg, #0D1725 0%, #101C2C 55%, #1A2C44 100%);
+            color: #F7F5F0;
+        }
+        .cs-cover--navy-elevation::before {
+            content: '';
+            position: absolute;
+            right: clamp(2rem, 9vw, 6rem);
+            bottom: 0;
+            width: clamp(90px, 14vw, 170px);
+            height: 76%;
+            border: 1px solid rgba(181, 138, 80, 0.28);
+            border-bottom: 0;
+            background: repeating-linear-gradient(0deg, rgba(247, 245, 240, 0.04) 0 1px, transparent 1px 18px);
+            pointer-events: none;
+        }
+        .cs-cover--navy-elevation::after {
+            content: '';
+            position: absolute;
+            right: calc(clamp(2rem, 9vw, 6rem) + clamp(50px, 8vw, 95px));
+            bottom: 0;
+            width: clamp(60px, 9vw, 110px);
+            height: 54%;
+            border: 1px solid rgba(247, 245, 240, 0.16);
+            border-bottom: 0;
+            pointer-events: none;
+        }
+
+        .cs-cover--bronze-arcs {
+            background:
+                radial-gradient(circle at 88% 50%, rgba(181, 138, 80, 0.26) 0%, rgba(181, 138, 80, 0.08) 28%, transparent 56%),
+                linear-gradient(135deg, #101C2C 0%, #1D2532 58%, #3B2E1E 100%);
+            color: #F7F5F0;
+        }
+        .cs-cover--bronze-arcs::before {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(220px, 34vw, 390px);
+            height: clamp(220px, 34vw, 390px);
+            border-radius: 9999px;
+            border: 1px solid rgba(181, 138, 80, 0.34);
+            pointer-events: none;
+        }
+        .cs-cover--bronze-arcs::after {
+            content: '';
+            position: absolute;
+            right: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(140px, 23vw, 270px);
+            height: clamp(140px, 23vw, 270px);
+            border-radius: 9999px;
+            border: 1px solid rgba(181, 138, 80, 0.22);
+            pointer-events: none;
+        }
+
+        .cs-cover--ivory-specimen {
+            background:
+                linear-gradient(90deg, rgba(16, 28, 44, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+                linear-gradient(0deg, rgba(16, 28, 44, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+                linear-gradient(145deg, #F7F5F0 0%, #EFEBE2 100%);
+            color: #101C2C;
+            border-bottom: 1px solid rgba(16, 28, 44, 0.10);
+        }
+        html.dark .cs-cover--ivory-specimen {
+            border-bottom-color: rgba(247, 245, 240, 0.10);
+        }
+        .cs-cover--ivory-specimen::before {
+            content: '';
+            position: absolute;
+            right: clamp(2rem, 7vw, 5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(130px, 20vw, 230px);
+            height: clamp(130px, 20vw, 230px);
+            border: 1px solid rgba(181, 138, 80, 0.55);
+            box-shadow: 18px 18px 0 -1px rgba(16, 28, 44, 0.05), 18px 18px 0 0 rgba(16, 28, 44, 0.16);
+            pointer-events: none;
+        }
+        @media (max-width: 767px) {
+            .cs-cover::before, .cs-cover::after { opacity: 0.35; }
+        }
+
+        .cs-cover-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .cs-cover-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #DFBF8F;
+        }
+        .cs-cover--ivory-specimen .cs-cover-kicker {
+            color: #7D5B2B;
+        }
+        .cs-cover-rule {
+            width: 24px;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.75;
+        }
+        .cs-cover-status {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.6875rem;
+            font-weight: 500;
+            padding: 0.28rem 0.65rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(181, 138, 80, 0.45);
+            background: rgba(16, 28, 44, 0.35);
+            color: #EEDBBF;
+        }
+        .cs-cover--ivory-specimen .cs-cover-status {
+            background: #FFFFFF;
+            border-color: rgba(16, 28, 44, 0.16);
+            color: #101C2C;
+        }
+
+        .cs-cover-main {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            margin: 1.75rem 0;
+        }
+        .cs-cover-num {
+            position: absolute;
+            right: clamp(1.25rem, 3.5vw, 2.75rem);
+            bottom: clamp(0.25rem, 1.5vw, 0.85rem);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(5rem, 11vw, 9.5rem);
+            font-weight: 700;
+            line-height: 0.88;
+            letter-spacing: -0.04em;
+            color: rgba(247, 245, 240, 0.075);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .cs-cover--ivory-specimen .cs-cover-num {
+            color: rgba(16, 28, 44, 0.075);
+        }
+        .cs-cover-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 4.4vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.025em;
+            margin: 0;
+            color: inherit;
+        }
+        .cs-cover-sub {
+            font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+            line-height: 1.55;
+            margin-top: 0.7rem;
+            color: rgba(247, 245, 240, 0.80);
+            max-width: 52ch;
+        }
+        .cs-cover--ivory-specimen .cs-cover-sub {
+            color: #4B5563;
+        }
+        .cs-cover-foot {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(247, 245, 240, 0.14);
+            font-size: 0.75rem;
+            color: rgba(247, 245, 240, 0.76);
+        }
+        .cs-cover--ivory-specimen .cs-cover-foot {
+            border-top-color: rgba(16, 28, 44, 0.12);
+            color: #4B5563;
+        }
+        .cs-cover-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .cs-cover-note-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #B58A50;
+            flex-shrink: 0;
+        }
+
+        /* Real image gallery slot (activates automatically when caseStudies[i].media is populated) */
+        .cs-media-wrap {
+            background: var(--surface-inset);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.25rem;
+        }
+        .cs-media-hero {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            display: block;
+        }
+        .cs-media-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        @media (min-width: 768px) {
+            .cs-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .cs-media-caption {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            line-height: 1.45;
+        }
+
+        /* Editorial 7-Part Body (Open 2-Column Narrative, Hairline Rules) */
+        .cs-body {
+            padding: clamp(1.5rem, 3.5vw, 2.75rem);
+        }
+        .cs-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .cs-meta-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+            font-weight: 700;
+            color: #101C2C;
+            margin: 0;
+        }
+        html.dark .cs-meta-title { color: #F7F5F0; }
+        .cs-meta-mandate {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: #525E6D;
+        }
+        html.dark .cs-meta-mandate { color: #B5C1CE; }
+
+        .cs-columns {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0 3rem;
+            margin-top: 0.5rem;
+        }
+        @media (min-width: 900px) {
+            .cs-columns {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        .cs-entry {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .cs-entry-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--accent-gold-text);
+            margin-bottom: 0.45rem;
+        }
+        .cs-entry-text {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #374151;
+            margin: 0;
+        }
+        html.dark .cs-entry-text { color: #CBD5E1; }
+
+        .cs-outcome-bar {
+            margin-top: 1.75rem;
+            padding: 1.25rem 1.4rem;
+            border-radius: 12px;
+            background: rgba(181, 138, 80, 0.09);
+            border: 1px solid rgba(181, 138, 80, 0.34);
+            border-left: 3px solid #B58A50;
+        }
+        html.dark .cs-outcome-bar {
+            background: rgba(181, 138, 80, 0.12);
+            border-color: rgba(181, 138, 80, 0.40);
+            border-left-color: #B58A50;
+        }
+        .cs-outcome-text {
+            font-size: 0.9rem;
+            line-height: 1.62;
+            color: #101C2C;
+            font-weight: 500;
+            margin: 0;
+        }
+        html.dark .cs-outcome-text { color: #F7F5F0; }
+
+        .cs-attribution-note {
+            margin-top: 1.25rem;
+            font-size: 0.75rem;
+            line-height: 1.55;
+            color: #525E6D;
+        }
+        html.dark .cs-attribution-note { color: #9AA8B8; }
+
+        /* Hairline 4-Item Case Selector */
+        .cs-selector {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        @media (min-width: 640px) {
+            .cs-selector {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            .cs-selector {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+        .cs-sel-btn {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+            padding: 1.1rem 1.2rem;
+            text-align: left;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        @media (min-width: 1024px) {
+            .cs-sel-btn { border-bottom: 0; }
+            .cs-sel-btn + .cs-sel-btn { border-left: 1px solid var(--border-subtle); }
+        }
+        .cs-sel-btn::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: #B58A50;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.22s ease;
+        }
+        .cs-sel-btn:hover {
+            background: rgba(181, 138, 80, 0.06);
+        }
+        .cs-sel-btn.is-active {
+            background: rgba(181, 138, 80, 0.10);
+        }
+        html.dark .cs-sel-btn.is-active {
+            background: rgba(181, 138, 80, 0.14);
+        }
+        .cs-sel-btn.is-active::after {
+            transform: scaleX(1);
+        }
+        .cs-sel-num {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: var(--accent-gold-text);
+        }
+        .cs-sel-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #101C2C;
+        }
+        html.dark .cs-sel-title { color: #F7F5F0; }
+        .cs-sel-cat {
+            font-size: 0.75rem;
+            color: #525E6D;
+        }
+        html.dark .cs-sel-cat { color: #B5C1CE; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cs-sel-btn::after { transition: none !important; }
+        }
+
         /* Print Optimization */
         @media print {
             .no-print { display: none !important; }
@@ -2366,117 +2847,56 @@
                     <div class="hero-metric-sub">Positioning, ATL, Gallery CX &amp; CRM</div>
                 </div>
                 <div class="hero-metric">
-                    <div class="hero-metric-num">37</div>
+                    <div class="hero-metric-num">38</div>
                     <div class="hero-metric-label">Documented Credentials</div>
                     <div class="hero-metric-sub">Google, Meta, Adobe, LinkedIn &amp; Vanderbilt</div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 04 BRAND POSITIONING & FLAGSHIP LAUNCHES ================= -->
-        <section id="case-studies" class="space-y-8 pt-16 pb-8 border-t border-white/10 relative overflow-hidden scroll-mt-28">
-            <div class="parallax-watermark absolute -right-2 -top-6 font-serif font-black text-8xl sm:text-9xl text-black/[0.04] dark:text-white/[0.04] select-none pointer-events-none z-0" data-speed="0.14">02</div>
-            
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-10">
+                <!-- ================= 02 SELECTED LAUNCHES & CASE STUDIES (PHASE 3A EDITORIAL) ================= -->
+        <section id="case-studies" class="chapter-shell scroll-mt-28">
+            <div class="chapter-head">
                 <div>
-                    <div class="text-xs font-mono font-bold text-accent-gold uppercase tracking-widest mb-1.5 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-champagne-500"></span> 02 · Selected Campaigns &amp; Case Studies
+                    <div class="chapter-eyebrow">
+                        <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+                        <span>02 &middot; Selected Launches &amp; Case Studies</span>
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-serif text-slate-900 dark:text-white">
-                        Brand Positioning & Standalone Portals
-                    </h2>
-                </div>
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-                    Previous Employer Campaign Showcase (Sonawane Group)
+                    <h2 class="chapter-title font-serif">Brand Positioning &amp; Campaign Mandates</h2>
+                    <p class="chapter-desc">Four representative real estate marketing mandates executed at Sonawane Group (April 2023 &ndash; 29 July 2026), detailing strategy, contribution, execution, and documented status.</p>
                 </div>
             </div>
 
-            <!-- Case Study Browser Container -->
-            <div class="glass-elevated p-6 sm:p-7 rounded-3xl border border-champagne-500/30">
-                
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-black/10 dark:border-white/10 pb-4 mb-5 gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span id="csBadge" class="px-3 py-1 rounded-full bg-champagne-500/20 text-accent-gold text-[10px] font-mono font-bold uppercase">
-                                ↗ Live Regional Portal
-                            </span>
-                            <span id="csCategory" class="text-xs font-mono text-accent-gold font-semibold">Location Positioning Hub</span>
-                        </div>
-                        <h3 id="csTitle" class="text-xl sm:text-2xl font-bold font-serif text-slate-900 dark:text-white mt-1">
-                            Case Study 01: Naya KDMC Location Hub
-                        </h3>
-                    </div>
-                    <a id="csLink" href="https://nayakdmc.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-champagne-500/15 hover:bg-champagne-500/25 text-accent-gold dark:text-champagne-300 text-xs font-mono font-bold rounded-xl border border-champagne-500/40 transition-all">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Portal (nayakdmc.in)
-                    </a>
-                </div>
+            <div class="cs-editorial-shell">
+                <!-- Dynamic Featured Editorial Spread -->
+                <article id="csStage" class="cs-stage" aria-live="polite">
+                    <!-- Populated immediately by selectCase(0) -->
+                </article>
 
-                <!-- 6 Operational Stages Grid -->
-                <div id="csSteps" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
-                    <div class="glass-card p-4 rounded-xl border-t-2 border-t-champagne-500 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold text-accent-gold uppercase mb-1.5 block">01 BUSINESS CONTEXT</span>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">Mid-sized developers across the Kalyan-Dombivli corridor required a unified regional narrative to substantiate property value appreciation against saturated central Mumbai sub-markets.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl border-t-2 border-t-blue-500 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold text-accent-gold uppercase mb-1.5 block">02 MARKETING CHALLENGE</span>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">Homebuyers viewed the micro-market with outdated perceptions, lacking clear visibility into upcoming transformative transit infrastructure (Metro Line 5, Ring Road, and BKC 2.0 connector).</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl border-t-2 border-t-amber-500 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold text-accent-gold uppercase mb-1.5 block">03 MY CONTRIBUTION</span>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">Conceptualized the regional content strategy and authority hub model; directed information architecture, coordinated external web design vendors, and integrated automated lead qualification flows.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl border-t-2 border-t-purple-500 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold text-accent-gold uppercase mb-1.5 block">04 STRATEGY &amp; CHANNELS</span>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">Standalone educational portal (nayakdmc.in), high-intent organic search architecture, downloadable transit guides, and targeted localized social discovery campaigns.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl border-t-2 border-t-emerald-500 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold text-accent-gold uppercase mb-1.5 block">05 EXECUTION</span>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">Structured downloadable infrastructure guides, transit connectivity maps, and direct inquiry routing connecting prospective buyers with project sales counselors via automated WhatsApp.</p>
-                        </div>
-                    </div>
-                    <div class="outcome-highlight-card p-4 rounded-xl flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono font-bold text-accent-gold uppercase mb-1.5 block">06 VERIFIED EVIDENCE</span>
-                            <p class="text-slate-800 dark:text-slate-100 font-medium leading-relaxed text-[11px] sm:text-xs">Production web portal deployed at <span class="font-mono text-accent-gold-soft">nayakdmc.in</span>; established an enduring organic inbound inquiry channel for regional infrastructure-focused property buyers.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Case Selection Tabs -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-black/10 dark:border-white/10">
-                    <button onclick="selectCase(0)" id="csBtn-0" class="case-tab-active p-3.5 rounded-xl text-left font-bold transition-all cursor-pointer">
-                        <span class="case-kicker text-[10px] font-mono">CASE 01</span>
-                        <div class="text-xs font-bold mt-0.5">Naya KDMC Hub</div>
-                        <div class="case-sub text-[10px] mt-0.5">Location Positioning</div>
+                <!-- Hairline 4-Project Selector -->
+                <div class="cs-selector" role="tablist" aria-label="Select a case study">
+                    <button type="button" onclick="selectCase(0)" id="csBtn-0" class="cs-sel-btn is-active" role="tab" aria-selected="true" aria-controls="csStage">
+                        <span class="cs-sel-num">01</span>
+                        <span class="cs-sel-title">Naya KDMC</span>
+                        <span class="cs-sel-cat">Regional Authority Hub</span>
                     </button>
-                    <button onclick="selectCase(1)" id="csBtn-1" class="case-tab-idle p-3.5 rounded-xl text-left transition-all cursor-pointer">
-                        <span class="text-[10px] font-mono text-accent-blue">CASE 02</span>
-                        <div class="text-xs font-bold mt-0.5">Krishna Trident</div>
-                        <div class="case-sub text-[10px] mt-0.5">Flagship Launch</div>
+                    <button type="button" onclick="selectCase(1)" id="csBtn-1" class="cs-sel-btn" role="tab" aria-selected="false" aria-controls="csStage">
+                        <span class="cs-sel-num">02</span>
+                        <span class="cs-sel-title">Krishna Trident</span>
+                        <span class="cs-sel-cat">Flagship Tower Launch</span>
                     </button>
-                    <button onclick="selectCase(2)" id="csBtn-2" class="case-tab-idle p-3.5 rounded-xl text-left transition-all cursor-pointer">
-                        <span class="text-[10px] font-mono text-accent-green">CASE 03</span>
-                        <div class="text-xs font-bold mt-0.5">Festive Blitz</div>
-                        <div class="case-sub text-[10px] mt-0.5">Ganesh &amp; Diwali</div>
+                    <button type="button" onclick="selectCase(2)" id="csBtn-2" class="cs-sel-btn" role="tab" aria-selected="false" aria-controls="csStage">
+                        <span class="cs-sel-num">03</span>
+                        <span class="cs-sel-title">Naye Ghar Ki Shuruat</span>
+                        <span class="cs-sel-cat">Festive Campaign</span>
                     </button>
-                    <button onclick="selectCase(3)" id="csBtn-3" class="case-tab-idle p-3.5 rounded-xl text-left transition-all cursor-pointer">
-                        <span class="text-[10px] font-mono text-accent-amber">CASE 04</span>
-                        <div class="text-xs font-bold mt-0.5">Gold Class Series</div>
-                        <div class="case-sub text-[10px] mt-0.5">Umbrella Brand</div>
+                    <button type="button" onclick="selectCase(3)" id="csBtn-3" class="cs-sel-btn" role="tab" aria-selected="false" aria-controls="csStage">
+                        <span class="cs-sel-num">04</span>
+                        <span class="cs-sel-title">Gold Class Series</span>
+                        <span class="cs-sel-cat">Brand Architecture</span>
                     </button>
                 </div>
-
             </div>
-
         </section>
 
         <!-- ================= 02 CAREER PEDIGREE (10-YEAR SCORECARD) ================= -->
@@ -3573,9 +3993,9 @@
                         <i class="fa-solid fa-graduation-cap text-base"></i>
                     </div>
                     <div>
-                        <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">37 Documented Credentials Across AI, Marketing, UX, CRM &amp; Security</div>
+                        <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">38 Documented Credentials Across AI, Marketing, UX, CRM &amp; Security</div>
                         <p class="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed mt-0.5">
-                            Featured Google &amp; core marketing highlights below, followed by the remaining 28 unique credentials in a filterable library (zero duplicates).
+                            Featured Google &amp; core marketing highlights below, followed by the remaining 29 unique credentials in a filterable library (zero duplicates).
                         </p>
                     </div>
                 </div>
@@ -3762,7 +4182,7 @@
 
             </div>
 
-            <!-- Complete Filterable Credential Library (All 37 LinkedIn Certificates) -->
+            <!-- Complete Filterable Credential Library (All 38 LinkedIn Certificates) -->
             <div class="pt-6 border-t border-black/10 dark:border-white/10 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
@@ -3771,7 +4191,7 @@
                             <span>Additional Credentials Library</span>
                         </div>
                         <p id="certCountNote" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                            Showing <span id="certVisibleCount" class="font-bold text-slate-900 dark:text-white">28</span> additional unique credentials (plus 9 featured above = 37 total).
+                            Showing <span id="certVisibleCount" class="font-bold text-slate-900 dark:text-white">29</span> additional unique credentials (plus 9 featured above = 38 total).
                         </p>
                     </div>
                     <div id="certFilterBar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter certifications by category">
@@ -4304,118 +4724,160 @@
             }
         }
 
-        // Case Studies Tab Engine (Structured 6-Pillar Professional Narrative)
+        // ================= PHASE 3A: EDITORIAL CASE STUDIES =================
+        // Drop real WebP assets into assets/case-studies/<slug>/ and populate `media` to render genuine photos/screenshots.
         var caseStudies = [
             {
-                badge: "↗ Regional Authority Hub",
-                category: "Location Positioning & Inbound Demand · Sonawane Group Mandate",
-                title: "Case Study 01: Naya KDMC Location Authority Hub",
-                url: "https://nayakdmc.in/",
-                linkText: "Visit Live Portal (nayakdmc.in)",
-                mandate: "Campaign Mandate at Sonawane Group (April 2023 – July 2026)",
-                steps: [
-                    { num: "01 BUSINESS CONTEXT", text: "Mid-sized developers across the Kalyan-Dombivli corridor required a unified regional narrative to substantiate property value appreciation against saturated central Mumbai sub-markets." },
-                    { num: "02 MARKETING CHALLENGE", text: "Homebuyers viewed the micro-market with outdated perceptions, lacking clear visibility into upcoming transformative transit infrastructure (Metro Line 5, Ring Road, and BKC 2.0 connector)." },
-                    { num: "03 MY CONTRIBUTION", text: "Conceptualized the regional content strategy and authority hub model; directed information architecture, coordinated external web design vendors, and integrated automated lead qualification flows." },
-                    { num: "04 STRATEGY & CHANNELS", text: "Standalone educational portal (nayakdmc.in), high-intent organic search architecture, downloadable transit guides, and targeted localized social discovery campaigns." },
-                    { num: "05 EXECUTION", text: "Structured downloadable infrastructure guides, transit connectivity maps, and direct inquiry routing connecting prospective buyers with project sales counselors via automated WhatsApp." },
-                    { num: "06 VERIFIED EVIDENCE", text: "Production web portal deployed at nayakdmc.in; established an enduring organic inbound inquiry channel for regional infrastructure-focused property buyers." }
-                ]
+                num: "01",
+                coverClass: "cs-cover--navy-corridor",
+                kicker: "Regional Authority Hub",
+                statusLabel: "Archive Portal · Offline (Domain Expired)",
+                coverTitle: "Naya KDMC",
+                coverSub: "Infrastructure-led location positioning hub built to reframe perceptions of the Kalyan-Dombivli micro-market.",
+                archiveNote: "Previously deployed at nayakdmc.in (domain expired on Hostinger as of 28 Dec 2026). Archive screenshots available on request.",
+                title: "Naya KDMC Location Authority Hub",
+                mandate: "Sonawane Group · April 2023 – July 2026",
+                media: null,
+                objective: "Establish a dedicated regional narrative highlighting upcoming transit infrastructure to support long-term value perception across the Kalyan-Dombivli corridor.",
+                challenge: "Prospective homebuyers held outdated perceptions of the micro-market, with limited consolidated visibility into Metro Line 5, Ring Road, and BKC 2.0 connectivity.",
+                role: "Conceptualized the regional content strategy and hub model, defined information architecture, coordinated external web design vendors, and specified inquiry routing workflows. Final visual development and technical deployment were executed collaboratively with external vendor partners.",
+                strategy: "Standalone educational portal (nayakdmc.in) paired with localized search-intent content, downloadable transit guides, and social discovery targeting corridor buyers.",
+                execution: "Structured infrastructure guides, connectivity maps, and WhatsApp-linked inquiry paths connecting interested readers directly with internal sales counselors.",
+                outcomeLabel: "07 · Documented Status & Deliverables",
+                outcome: "Delivered production web portal at nayakdmc.in as a dedicated regional inbound channel. Note: Verified live on 28 December 2026, the domain is currently expired and unavailable; historical archive visuals can be shared on request. No unverified traffic or booking figures are claimed.",
+                attribution: "Developer mandate: Sonawane Group (April 2023 – 29 July 2026). Assets and domain remain property of their respective owner. Executed collaboratively with external web vendors and internal sales teams."
             },
             {
-                badge: "↗ Flagship Tower Launch",
-                category: "Premium Residential Positioning · Sonawane Group Mandate",
-                title: "Case Study 02: Krishna Trident Flagship Residential Launch",
-                url: "#",
-                linkText: "Launch Collateral Suite",
-                mandate: "Campaign Mandate at Sonawane Group (April 2023 – July 2026)",
-                steps: [
-                    { num: "01 BUSINESS CONTEXT", text: "High-density micro-market environment with multiple residential towers launching within a 3-kilometer radius competing for the same prospective buyer pool." },
-                    { num: "02 MARKETING CHALLENGE", text: "Avoid commoditized price wars and position the development on construction excellence (Mivan technology), lifestyle amenities, and long-term prestige rather than discount pricing." },
-                    { num: "03 MY CONTRIBUTION", text: "Spearheaded GTM launch strategy, directed creative agency media designs, managed outdoor hoarding site procurement along key transit routes, and enforced MahaRERA compliance across all collateral." },
-                    { num: "04 STRATEGY & CHANNELS", text: "High-impact arterial highway billboards (Kalyan-Shil corridor), front-page print jackets, targeted Meta Ads, and sales gallery spatial customer experience design." },
-                    { num: "05 EXECUTION", text: "Synchronized outdoor billboard blitz with the on-site sales lounge experience, including grand gate arch branding, scale model lighting displays, and standardized closing table collateral." },
-                    { num: "06 VERIFIED EVIDENCE", text: "Successfully orchestrated launch blitz driving qualified weekend sales lounge footfalls and robust inventory absorption across initial tower phases." }
-                ]
+                num: "02",
+                coverClass: "cs-cover--navy-elevation",
+                kicker: "Flagship Tower Launch",
+                statusLabel: "Typographic Archive Cover",
+                coverTitle: "Krishna Trident",
+                coverSub: "Premium residential launch positioning focused on construction quality, lifestyle amenities, and corridor prominence.",
+                archiveNote: "Project archive visuals available on request.",
+                title: "Krishna Trident Flagship Residential Launch",
+                mandate: "Sonawane Group · April 2023 – July 2026",
+                media: null,
+                objective: "Launch a flagship residential tower in a competitive micro-market by building prestige and quality differentiation rather than leading with discount messaging.",
+                challenge: "Multiple competing residential towers launching within a 3 km radius targeted overlapping buyer segments, creating ad clutter and price-led comparison.",
+                role: "Led go-to-market launch planning, briefed and directed creative agency partners, oversaw outdoor hoarding site procurement along transit routes, and reviewed MahaRERA compliance across collateral. Creative production, media execution, and site sales operations were delivered jointly with external agencies and internal teams.",
+                strategy: "Synchronized offline visibility along the Kalyan-Shil corridor with digital acquisition and a cohesive on-site sales gallery experience.",
+                execution: "Combined arterial highway hoardings, front-page print jackets, targeted Meta Ads, gate arch branding, scale model lighting displays, and standardized closing-table collateral.",
+                outcomeLabel: "07 · Strategic Deliverables & Intended Outcome",
+                outcome: "Deliverable: Integrated offline-to-gallery launch suite aligned across outdoor, print, digital, and on-site touchpoints. Intended outcome: Drive qualified weekend gallery visits and support phased residential launch positioning. Publicly documented booking counts are not attached here.",
+                attribution: "Developer mandate: Sonawane Group (April 2023 – 29 July 2026). Creative artwork, print production, and sales closing executed with agency, vendor, and internal team collaboration."
             },
             {
-                badge: "↗ Milestone Campaign Blitz",
-                category: "High-Propensity Seasonal Demand · Sonawane Group Mandate",
-                title: "Case Study 03: 'Naye Ghar Ki Shuruat' Festive Campaign",
-                url: "#",
-                linkText: "Festive Campaign Suite",
-                mandate: "Campaign Mandate at Sonawane Group (April 2023 – July 2026)",
-                steps: [
-                    { num: "01 BUSINESS CONTEXT", text: "Ganesh Utsav through Diwali represents the peak 60-day homebuying window in Mumbai MMR, driving intense developer advertising competition and consumer ad fatigue." },
-                    { num: "02 MARKETING CHALLENGE", text: "Cut through overwhelming festival discount clutter, address buyer hesitation, and convert seasonal interest into urgent, verified on-site sales gallery visits." },
-                    { num: "03 MY CONTRIBUTION", text: "Formulated the emotional milestone concept 'Naye Ghar Ki Shuruat', allocated multi-channel media budgets across print and digital, and structured fast-response sales qualification workflows." },
-                    { num: "04 STRATEGY & CHANNELS", text: "Regional newspaper front jackets, geo-targeted Meta performance ads, highway hoardings, and automated WhatsApp nurturing sequences for swift lead engagement." },
-                    { num: "05 EXECUTION", text: "Synchronized print insertions with real-time digital lead capture; sales counselors followed up with buyers supported by automated WhatsApp e-brochure dispatches." },
-                    { num: "06 VERIFIED EVIDENCE", text: "Substantial surge in weekend sales gallery appointments, accelerated festive booking conversion, and cost-per-lead optimization across active digital channels." }
-                ]
+                num: "03",
+                coverClass: "cs-cover--bronze-arcs",
+                kicker: "Seasonal Milestone Campaign",
+                statusLabel: "Typographic Archive Cover",
+                coverTitle: "Naye Ghar Ki Shuruat",
+                coverSub: "60-day Ganesh Utsav to Diwali demand campaign pairing emotional homebuying milestones with structured digital follow-up.",
+                archiveNote: "Project archive visuals available on request.",
+                title: "‘Naye Ghar Ki Shuruat’ Festive Campaign",
+                mandate: "Sonawane Group · April 2023 – July 2026",
+                media: null,
+                objective: "Capture peak seasonal homebuying intent across the 60-day Ganesh Utsav–Diwali window and translate festive attention into scheduled gallery visits.",
+                challenge: "Heavy competing developer advertising and discount fatigue made it harder to stand out and keep digital inquiries responsive during peak festive periods.",
+                role: "Developed the campaign theme ‘Naye Ghar Ki Shuruat’, planned multi-channel budget allocation across print and digital, and outlined inquiry response workflows. Ad design, print buying, and tele-calling execution were carried out with agency partners and internal presales teams.",
+                strategy: "Pair emotionally resonant milestone messaging with synchronized print insertions, geo-targeted paid social, and automated WhatsApp brochure follow-ups.",
+                execution: "Coordinated regional newspaper front jackets, highway hoardings, geo-targeted Meta performance ads, and automated WhatsApp e-brochure dispatches supporting counselor outreach.",
+                outcomeLabel: "07 · Strategic Deliverables & Intended Outcome",
+                outcome: "Deliverable: Cohesive 60-day multi-channel festive campaign architecture linking print bursts with rapid digital nurturing. Intended outcome: Lift weekend gallery scheduling and sustain lead quality amid seasonal competition. Verified campaign metrics are not published here.",
+                attribution: "Developer mandate: Sonawane Group (April 2023 – 29 July 2026). Executed collaboratively with creative/media vendors and internal presales & sales teams."
             },
             {
-                badge: "↗ Master Brand Architecture",
-                category: "Portfolio Brand Governance · Sonawane Group Mandate",
-                title: "Case Study 04: Gold Class Master Brand Architecture",
-                url: "#",
-                linkText: "Brand Guidelines Suite",
-                mandate: "Campaign Mandate at Sonawane Group (April 2023 – July 2026)",
-                steps: [
-                    { num: "01 BUSINESS CONTEXT", text: "Multi-tower residential portfolio developing across consecutive phases under disparate project naming conventions and fragmented marketing assets." },
-                    { num: "02 MARKETING CHALLENGE", text: "Fragmented branding eroded developer equity, confused prospective homebuyers, and escalated agency creative production expenses across individual launch phases." },
-                    { num: "03 MY CONTRIBUTION", text: "Formulated and enforced a unified 'Gold Class' master brand guideline governing design tokens, typography, print specifications, and advertising governance." },
-                    { num: "04 STRATEGY & CHANNELS", text: "Master brand design system, standardized print specifications (300+ GSM, foil stamping), unified outdoor hoarding templates, and digital collateral toolkits." },
-                    { num: "05 EXECUTION", text: "Instituted a mandatory 6-point creative approval gatekeeper process; trained agency partners on MahaRERA disclaimers, color fidelity, and typography hierarchy." },
-                    { num: "06 VERIFIED EVIDENCE", text: "Standardized brand asset library across all active developments; eliminated ad inconsistencies and reduced collateral revision cycles for subsequent launches." }
-                ]
+                num: "04",
+                coverClass: "cs-cover--ivory-specimen",
+                kicker: "Master Brand Architecture",
+                statusLabel: "Brand System Archive Cover",
+                coverTitle: "Gold Class Series",
+                coverSub: "Unified portfolio design standard aligning typography, print specifications, outdoor templates, and compliance checks.",
+                archiveNote: "Project archive visuals available on request.",
+                title: "Gold Class Master Brand Architecture",
+                mandate: "Sonawane Group · April 2023 – July 2026",
+                media: null,
+                objective: "Bring visual and messaging consistency across multiple consecutive residential phases under one recognizable developer umbrella standard.",
+                challenge: "Fragmented naming conventions and ad hoc creative execution across launches weakened brand recall and created repeated agency rework.",
+                role: "Defined the ‘Gold Class’ governance framework covering typography, design tokens, print specifications, and a 6-point pre-release creative review process. Ongoing artwork adaptation and print production were performed with external creative and printing vendors.",
+                strategy: "Centralize reusable templates, collateral specifications, and compliance rules before each subsequent launch phase.",
+                execution: "Documented print specifications (300+ GSM paper, foil finishing), unified outdoor hoarding layouts, digital collateral kits, and MahaRERA disclaimer/QR verification checks.",
+                outcomeLabel: "07 · Strategic Deliverables & Intended Outcome",
+                outcome: "Deliverable: Standardized brand guideline framework, hoarding/collateral templates, and creative QA sign-off checklist across active launches. Intended outcome: Strengthen cross-project consistency and streamline agency review cycles.",
+                attribution: "Developer mandate: Sonawane Group (April 2023 – 29 July 2026). Brand governance executed in partnership with external design, print, and internal marketing teams."
             }
         ];
 
         function selectCase(idx) {
             var data = caseStudies[idx];
-            if (!data) return;
+            var stage = document.getElementById('csStage');
+            if (!data || !stage) return;
 
-            document.getElementById('csBadge').innerText = data.badge;
-            document.getElementById('csCategory').innerText = data.category;
-            document.getElementById('csTitle').innerText = data.title;
-            var linkEl = document.getElementById('csLink');
-            if (data.url === '#') {
-                linkEl.style.display = 'none';
+            var visualHtml = '';
+            if (data.media && data.media.hero) {
+                visualHtml += '<div class="cs-media-wrap">';
+                visualHtml += '<figure><img src="' + data.media.hero.src + '" alt="' + data.media.hero.alt + '" width="' + data.media.hero.w + '" height="' + data.media.hero.h + '" loading="lazy" decoding="async" class="cs-media-hero" />';
+                if (data.media.hero.caption) visualHtml += '<figcaption class="cs-media-caption">' + data.media.hero.caption + '</figcaption>';
+                visualHtml += '</figure>';
+                if (data.media.gallery && data.media.gallery.length) {
+                    visualHtml += '<div class="cs-media-grid">';
+                    data.media.gallery.forEach(function(item) {
+                        visualHtml += '<figure><img src="' + item.src + '" alt="' + item.alt + '" width="' + item.w + '" height="' + item.h + '" loading="lazy" decoding="async" class="cs-media-hero" />';
+                        if (item.caption) visualHtml += '<figcaption class="cs-media-caption">' + item.caption + '</figcaption>';
+                        visualHtml += '</figure>';
+                    });
+                    visualHtml += '</div>';
+                }
+                visualHtml += '</div>';
             } else {
-                linkEl.style.display = '';
-                linkEl.href = data.url;
-                linkEl.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> ' + data.linkText;
+                visualHtml += '<div class="cs-cover ' + data.coverClass + '" role="img" aria-label="Typographic editorial cover for ' + data.title + ' — project archive visuals available on request">' +
+                    '<div class="cs-cover-top">' +
+                        '<span class="cs-cover-kicker"><span class="cs-cover-rule" aria-hidden="true"></span>' + data.num + ' &middot; ' + data.kicker + '</span>' +
+                        '<span class="cs-cover-status">' + data.statusLabel + '</span>' +
+                    '</div>' +
+                    '<div class="cs-cover-main">' +
+                        '<h3 class="cs-cover-title">' + data.coverTitle + '</h3>' +
+                        '<p class="cs-cover-sub">' + data.coverSub + '</p>' +
+                    '</div>' +
+                    '<div class="cs-cover-foot">' +
+                        '<span class="cs-cover-note"><span class="cs-cover-note-dot" aria-hidden="true"></span>' + data.archiveNote + '</span>' +
+                        '<span>' + data.mandate + '</span>' +
+                    '</div>' +
+                    '<span class="cs-cover-num" aria-hidden="true">' + data.num + '</span>' +
+                '</div>';
             }
 
-            var borderAccents = [
-                'border-t-champagne-500',
-                'border-t-blue-500',
-                'border-t-amber-500',
-                'border-t-purple-500',
-                'border-t-emerald-500',
-                'border-t-champagne-400 bg-black/40 border border-white/10'
-            ];
+            stage.innerHTML = visualHtml +
+                '<div class="cs-body">' +
+                    '<div class="cs-meta-row">' +
+                        '<h3 class="cs-meta-title">' + data.num + ' &mdash; ' + data.title + '</h3>' +
+                        '<span class="cs-meta-mandate">' + data.mandate + '</span>' +
+                    '</div>' +
+                    '<div class="cs-columns">' +
+                        '<div>' +
+                            '<div class="cs-entry"><div class="cs-entry-label">01 &middot; Strategic Objective</div><p class="cs-entry-text">' + data.objective + '</p></div>' +
+                            '<div class="cs-entry"><div class="cs-entry-label">02 &middot; Business Challenge</div><p class="cs-entry-text">' + data.challenge + '</p></div>' +
+                            '<div class="cs-entry"><div class="cs-entry-label">03 &middot; My Role &amp; Contribution</div><p class="cs-entry-text">' + data.role + '</p></div>' +
+                        '</div>' +
+                        '<div>' +
+                            '<div class="cs-entry"><div class="cs-entry-label">04 &middot; Strategic Approach</div><p class="cs-entry-text">' + data.strategy + '</p></div>' +
+                            '<div class="cs-entry"><div class="cs-entry-label">05 &middot; Execution &amp; Channels</div><p class="cs-entry-text">' + data.execution + '</p></div>' +
+                            '<div class="cs-entry"><div class="cs-entry-label">06 &middot; Mandate &amp; Attribution</div><p class="cs-entry-text">' + data.attribution + '</p></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="cs-outcome-bar">' +
+                        '<div class="cs-entry-label" style="margin-bottom:0.35rem;">' + data.outcomeLabel + '</div>' +
+                        '<p class="cs-outcome-text">' + data.outcome + '</p>' +
+                    '</div>' +
+                '</div>';
 
-            var html = data.steps.map(function(s, i) {
-                var isOutcome = (i === 5);
-                var bg = isOutcome ? 'outcome-highlight-card p-4 rounded-xl' : ('glass-card p-4 rounded-xl border-t-2 ' + borderAccents[i]);
-                var textC = isOutcome ? 'text-slate-800 dark:text-slate-100 font-medium' : 'text-slate-600 dark:text-slate-300';
-                return '<div class="' + bg + ' flex flex-col justify-between">' +
-                       '<div><span class="text-[10px] font-mono font-bold uppercase mb-1.5 block text-accent-gold">' + s.num + '</span>' +
-                       '<p class="' + textC + ' leading-relaxed text-[11px] sm:text-xs">' + s.text + '</p></div>' +
-                       '</div>';
-            }).join('');
-            document.getElementById('csSteps').innerHTML = html;
-
-            for (var j = 0; j < 4; j++) {
+            for (var j = 0; j < caseStudies.length; j++) {
                 var btn = document.getElementById('csBtn-' + j);
                 if (btn) {
-                    if (j === idx) {
-                        btn.className = "case-tab-active p-3.5 rounded-xl text-left font-bold transition-all cursor-pointer";
-                    } else {
-                        btn.className = "case-tab-idle p-3.5 rounded-xl text-left transition-all cursor-pointer";
-                    }
+                    var active = (j === idx);
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
                 }
             }
         }
@@ -4931,8 +5393,9 @@
             onParallaxScroll();
         }
 
-        // ================= COMPLETE CREDENTIAL LIBRARY (37 CERTIFICATES) =================
+        // ================= COMPLETE CREDENTIAL LIBRARY (38 CERTIFICATES) =================
         var certificationsData = [
+            { title: "Fundamentals of Social Media Advertising", issuer: "Meta", date: "Dec 2026", id: "KF1A3AGC4HHH", cat: "marketing", icon: "fa-brands fa-meta", url: "https://coursera.org/verify/KF1A3AGC4HHH" },
             { featured: true, title: "Foundations of Cybersecurity", issuer: "Google", date: "Dec 2026", id: "5KWP37TFJ7LA", cat: "security", icon: "fa-solid fa-shield-halved", url: "https://www.coursera.org/account/accomplishments/records/5KWP37TFJ7LA" },
             { featured: true, title: "Foundations of User Experience (UX) Design", issuer: "Google", date: "Dec 2026", id: "MCGW7SZC5HX5", cat: "design", icon: "fa-solid fa-pen-ruler", url: "https://www.coursera.org/account/accomplishments/records/MCGW7SZC5HX5" },
             { featured: true, title: "Google AI (Specialization)", issuer: "Google", date: "May 2026", id: "P5010ZAIOSB8", cat: "ai", icon: "fa-brands fa-google", url: "https://www.coursera.org/account/accomplishments/specialization/P5010ZAIOSB8" },
@@ -5036,6 +5499,7 @@
             if (martechPanel && !martechPanel.hidden) {
                 renderDossierChart();
             }
+            selectCase(0);
             renderCertificates('all');
             syncTabFromHash();
             window.addEventListener('hashchange', syncTabFromHash);
