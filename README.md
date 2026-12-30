@@ -45,7 +45,7 @@
 3. **03 · Career Timeline & Developer Pedigree** — Reverse-chronological history featuring upcoming appointment at **Davakhar Infrastructure (02 January 2027)** and 6 prior organisations.
 4. **04 · The 360° Real Estate Playbook** *(tabbed chapter)* — `4.1` 360° Growth Engine · `4.2` ATL & Media Buying · `4.3` Creative QA & 6 Questions · `4.4` Sales Gallery CX & Saturday Audit.
 5. **05 · MarTech, Sales Tools & 90-Day Framework** *(tabbed chapter)* — `5.1` EMI Calculator & Pre-Sales CRM · `5.2` MarTech & Channel Mix (lazy-rendered Chart.js) · `5.3` 90-Day Operating Framework.
-6. **06 · Certifications & Technical Capabilities** — Balanced 3×3 featured grid + filterable library of all **37 documented credentials** (zero duplicates) with direct verification links.
+6. **06 · Certifications & Technical Capabilities** — Balanced 3×3 featured grid + filterable library of all **38 documented credentials** (zero duplicates) with direct verification links.
 7. **07 · Contact & Executive Dialogue** — Direct Phone, WhatsApp, Email, and LinkedIn links.
 
 ---
